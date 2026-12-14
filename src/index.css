@@ -92,3 +92,193 @@
   animation: tabSwitchEntrance 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
   will-change: transform, opacity, filter;
 }
+
+/* ==========================================
+   LANDING PAGE ANIMATIONS
+   ========================================== */
+@keyframes heroFadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heroFadeLeft {
+  0% {
+    opacity: 0;
+    transform: translateX(-28px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes heroFadeRight {
+  0% {
+    opacity: 0;
+    transform: translateX(28px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes heroScaleIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.92) translateY(16px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes floatGentle {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes ambientPulse {
+  0%,
+  100% {
+    opacity: 0.14;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.26;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes leafSway {
+  0%,
+  100% {
+    transform: translateX(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateX(-6px) rotate(-1.2deg);
+  }
+}
+
+@keyframes goldShimmer {
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+@keyframes ctaPulseRing {
+  0% {
+    box-shadow: 0 0 0 0 rgba(11, 93, 75, 0.45);
+  }
+  70% {
+    box-shadow: 0 0 0 12px rgba(11, 93, 75, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(11, 93, 75, 0);
+  }
+}
+
+@keyframes spiralSpinSlow {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes sparkleDrift {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: translateY(0px) scale(0.9);
+  }
+  50% {
+    opacity: 0.9;
+    transform: translateY(-12px) scale(1.2);
+  }
+}
+
+.animate-hero-fade-up {
+  animation: heroFadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-hero-fade-left {
+  animation: heroFadeLeft 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-hero-fade-right {
+  animation: heroFadeRight 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-hero-scale-in {
+  animation: heroScaleIn 0.95s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-float-gentle {
+  animation: floatGentle 5.5s ease-in-out infinite;
+}
+
+.animate-ambient-pulse {
+  animation: ambientPulse 6s ease-in-out infinite;
+}
+
+.animate-leaf-sway {
+  animation: leafSway 9s ease-in-out infinite;
+}
+
+.animate-cta-pulse {
+  animation: ctaPulseRing 2.6s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.animate-spiral-slow {
+  animation: spiralSpinSlow 24s linear infinite;
+}
+
+.animate-sparkle-drift {
+  animation: sparkleDrift 4s ease-in-out infinite;
+}
+
+.hero-gold-shimmer {
+  background: linear-gradient(
+    110deg,
+    #d9a441 20%,
+    #ffe79e 48%,
+    #d9a441 72%
+  );
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: goldShimmer 5.5s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-hero-fade-up,
+  .animate-hero-fade-left,
+  .animate-hero-fade-right,
+  .animate-hero-scale-in,
+  .animate-float-gentle,
+  .animate-ambient-pulse,
+  .animate-leaf-sway,
+  .animate-cta-pulse,
+  .animate-spiral-slow,
+  .animate-sparkle-drift,
+  .hero-gold-shimmer {
+    animation: none !important;
+  }
+}

@@ -37,6 +37,8 @@ export default function AdminDashboard({ onNavigate, initialTab = "Home" }) {
 
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [selectedGroupFilter, setSelectedGroupFilter] = useState("My Ajo Groups : 3");
+  // Group admin is currently managing groups without actively contributing in any Ajo group
+  const [isActivelyContributing] = useState(false);
 
   return (
     <div
@@ -120,11 +122,13 @@ export default function AdminDashboard({ onNavigate, initialTab = "Home" }) {
             <AdminContributionsView
               onNavigate={onNavigate}
               onSwitchToGroups={() => setActiveTab("Groups")}
+              isActivelyContributing={isActivelyContributing}
             />
           ) : activeTab === "Payouts" ? (
             <AdminPayoutsView
               onNavigate={onNavigate}
               onSwitchToGroups={() => setActiveTab("Groups")}
+              isActivelyContributing={isActivelyContributing}
             />
           ) : activeTab === "Wallet" ? (
             <AdminWalletView onNavigate={onNavigate} />

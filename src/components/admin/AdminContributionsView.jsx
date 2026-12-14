@@ -25,8 +25,13 @@ import {
 import { PiWalletLight } from "react-icons/pi";
 import { VscTarget } from "react-icons/vsc";
 import { FiAlertOctagon } from "react-icons/fi";
+import emptyContributionsImg from "../../assets/743e6a4d-879e-4aa2-88d1-053246580406 1.png";
 
-export default function AdminContributionsView({ onNavigate, onSwitchToGroups }) {
+export default function AdminContributionsView({
+  onNavigate,
+  onSwitchToGroups,
+  isActivelyContributing = false,
+}) {
   const [searchQuery, setSearchQuery] = useState("");
   const [groupFilter, setGroupFilter] = useState("All Groups");
   const [statusFilter, setStatusFilter] = useState("All Statuses");
@@ -318,6 +323,102 @@ export default function AdminContributionsView({ onNavigate, onSwitchToGroups })
     .filter((c) => c.status === "Failed")
     .reduce((sum, c) => sum + c.amount, 0);
   const totalExpected = totalCollected + totalPending + totalFailed;
+
+  // Show empty state when the group admin is not actively contributing in any Ajo group
+  if (!isActivelyContributing) {
+    const emptyStats = [
+      {
+        label: "Total Contributions",
+        value: "₦0",
+        sub: "Across all groups",
+        icon: CreditCard,
+      },
+      {
+        label: "Upcoming Contribution",
+        value: "₦0",
+        sub: "",
+        icon: Calendar,
+      },
+      {
+        label: "Pending Contributions",
+        value: "₦0",
+        sub: "",
+        icon: Clock,
+      },
+    ];
+
+    return (
+      <div className="space-y-6 animate-tab-content pb-12 max-w-6xl">
+        {/* Page Header */}
+        <div>
+          <h2 className="text-2xl sm:text-3xl font-['Inria_Serif',serif] font-normal text-[#031B03]">
+            My Contributions
+          </h2>
+          <p className="text-sm sm:text-base text-[#7E7F7D] mt-1 font-normal">
+            Track your personal contributions across all your Ajo groups.
+          </p>
+        </div>
+
+        {/* 3 Zero-State Metric Cards */}
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-4xl">
+          {emptyStats.map((card) => {
+            const Icon = card.icon;
+            return (
+              <div
+                key={card.label}
+                className="bg-white rounded-xl p-4 sm:p-5 border border-[#EFECE6] shadow-xs space-y-2.5"
+              >
+                <div className="flex items-center gap-2.5">
+                  <div className="w-8 h-8 rounded-full bg-[#EAF4EE] text-[#0B5D4B] flex items-center justify-center shrink-0">
+                    <Icon className="w-4 h-4" />
+                  </div>
+                  <span className="text-xs font-medium text-[#52605B]">
+                    {card.label}
+                  </span>
+                </div>
+                <div>
+                  <span className="text-2xl font-bold text-[#000000] block tracking-tight">
+                    {card.value}
+                  </span>
+                  {card.sub && (
+                    <span className="text-[11px] text-[#9A9D97] block mt-0.5">
+                      {card.sub}
+                    </span>
+                  )}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        {/* Centered Empty-State Card */}
+        <div className="bg-[#FAF9F7] rounded-2xl border border-[#EFECE6] shadow-xs px-6 py-12 sm:py-16 text-center flex flex-col items-center justify-center space-y-4">
+          <img
+            src={emptyContributionsImg}
+            alt="No personal contributions yet"
+            className="w-48 sm:w-56 h-auto object-contain mx-auto select-none"
+          />
+          <div className="space-y-2 max-w-md mx-auto">
+            <h3 className="text-xl sm:text-2xl font-bold text-[#064335]">
+              No personal contributions yet
+            </h3>
+            <p className="text-xs sm:text-sm text-[#7E7F7D] leading-relaxed">
+              You're currently not participating in any Ajo group. Your group
+              management activities will remain available separately in the{" "}
+              <button
+                type="button"
+                onClick={onSwitchToGroups}
+                className="font-semibold text-[#064335] hover:underline cursor-pointer"
+              >
+                Groups
+              </button>{" "}
+              section.
+            </p>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="space-y-6 animate-tab-content pb-12 max-w-6xl">

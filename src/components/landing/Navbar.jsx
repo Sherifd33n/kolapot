@@ -1,9 +1,19 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { ArrowRight, Menu, X } from "lucide-react";
 
 export default function Navbar({ onOpenCreateModal, onNavigate }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeNav, setActiveNav] = useState("home");
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => {
+      setScrolled(window.scrollY > 24);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   const handleLoginClick = () => {
     if (onNavigate) {
@@ -23,7 +33,13 @@ export default function Navbar({ onOpenCreateModal, onNavigate }) {
 
   return (
     <>
-      <header className="fixed top-0 left-0 right-0 z-50 w-full px-6 py-4 md:px-12 lg:px-3 bg-[#0B5D4B]">
+      <header
+        className={`fixed top-0 left-0 right-0 z-50 w-full px-6 md:px-12 lg:px-3 transition-all duration-300 ${
+          scrolled
+            ? "py-3 bg-[#0B5D4B]/95 backdrop-blur-md shadow-lg shadow-black/15 border-b border-white/10"
+            : "py-4 bg-[#0B5D4B]"
+        }`}
+      >
         <div className="max-w-7xl mx-auto flex items-center justify-between">
         {/* Brand Logo */}
         <a
@@ -125,10 +141,11 @@ export default function Navbar({ onOpenCreateModal, onNavigate }) {
           </button>
         </div>
       </div>
+      </header>
 
-      {/* Mobile Drawer Backdrop */}
+      {/* Mobile Drawer Backdrop (outside header so backdrop-blur on header never clips fixed drawer) */}
       <div
-        className={`fixed inset-0 z-50 bg-black/60 backdrop-blur-xs sm:hidden transition-opacity duration-300 ${
+        className={`fixed inset-0 z-[60] bg-black/60 backdrop-blur-xs sm:hidden transition-opacity duration-300 ${
           mobileMenuOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
         }`}
         onClick={() => setMobileMenuOpen(false)}
@@ -136,7 +153,7 @@ export default function Navbar({ onOpenCreateModal, onNavigate }) {
 
       {/* Mobile Side Drawer */}
       <div
-        className={`fixed top-0 right-0 z-50 h-full w-[280px] max-w-[85vw] bg-[#072F24] border-l border-[#194E3B] p-6 shadow-2xl sm:hidden flex flex-col justify-between transition-transform duration-300 ease-in-out ${
+        className={`fixed top-0 right-0 z-[60] h-screen w-[280px] max-w-[85vw] bg-[#072F24] border-l border-[#194E3B] p-6 shadow-2xl sm:hidden flex flex-col justify-between transition-transform duration-300 ease-in-out ${
           mobileMenuOpen ? "translate-x-0" : "translate-x-full"
         }`}
       >
@@ -227,8 +244,7 @@ export default function Navbar({ onOpenCreateModal, onNavigate }) {
           </button>
         </div>
       </div>
-    </header>
-    {/* Spacer to maintain document flow height for the fixed header */}
+      {/* Spacer to maintain document flow height for the fixed header */}
     <div className="h-[72px] md:h-[80px] bg-[#0B5D4B]" aria-hidden="true" />
   </>
   );

@@ -21,8 +21,13 @@ import {
 } from "lucide-react";
 import { BsArrowLeftRight } from "react-icons/bs";
 import { GoDatabase } from "react-icons/go";
+import emptyPayoutsImg from "../../assets/743e6a4d-879e-4aa2-88d1-053246580406 1 (1).png";
 
-export default function AdminPayoutsView({ onNavigate, onSwitchToGroups }) {
+export default function AdminPayoutsView({
+  onNavigate,
+  onSwitchToGroups,
+  isActivelyContributing = false,
+}) {
   const [searchQuery, setSearchQuery] = useState("");
   const [groupFilter, setGroupFilter] = useState("All Groups");
   const [statusFilter, setStatusFilter] = useState("All Statuses");
@@ -318,6 +323,100 @@ export default function AdminPayoutsView({ onNavigate, onSwitchToGroups }) {
 
   // Next upcoming beneficiary
   const nextPayout = payouts.find((p) => p.status === "Upcoming") || payouts[0];
+
+  // Show empty state when the group admin is not actively contributing in any Ajo group
+  if (!isActivelyContributing) {
+    const emptyStats = [
+      {
+        label: "Upcoming Payout",
+        value: "₦0",
+        sub: "",
+        icon: Calendar,
+      },
+      {
+        label: "Payouts Received",
+        value: "0",
+        sub: "",
+        icon: CheckCircle2,
+      },
+      {
+        label: "Payouts Remaining",
+        value: "0",
+        sub: "Across active groups",
+        icon: Clock,
+      },
+      {
+        label: "Total Received",
+        value: "₦0",
+        sub: "Completed payouts",
+        icon: CreditCard,
+      },
+    ];
+
+    return (
+      <div className="space-y-6 animate-tab-content pb-12 max-w-6xl">
+        {/* Page Header */}
+        <div>
+          <h2 className="text-2xl sm:text-3xl font-['Inria_Serif',serif] font-normal text-[#031B03]">
+            My Payouts
+          </h2>
+          <p className="text-sm sm:text-base text-[#7E7F7D] mt-1 font-normal">
+            Track your personal payouts from all the Ajo groups you're part of.
+          </p>
+        </div>
+
+        {/* 4 Zero-State Metric Cards */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {emptyStats.map((card) => {
+            const Icon = card.icon;
+            return (
+              <div
+                key={card.label}
+                className="bg-white rounded-xl p-4 sm:p-5 border border-[#EFECE6] shadow-xs space-y-2.5"
+              >
+                <div className="flex items-center gap-2.5">
+                  <div className="w-8 h-8 rounded-full bg-[#EAF4EE] text-[#0B5D4B] flex items-center justify-center shrink-0">
+                    <Icon className="w-4 h-4" />
+                  </div>
+                  <span className="text-xs font-medium text-[#52605B]">
+                    {card.label}
+                  </span>
+                </div>
+                <div>
+                  <span className="text-2xl font-bold text-[#000000] block tracking-tight">
+                    {card.value}
+                  </span>
+                  {card.sub && (
+                    <span className="text-[11px] text-[#9A9D97] block mt-0.5">
+                      {card.sub}
+                    </span>
+                  )}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        {/* Centered Empty-State Card */}
+        <div className="bg-[#FAF9F7] rounded-2xl border border-[#EFECE6] shadow-xs px-6 py-12 sm:py-16 text-center flex flex-col items-center justify-center space-y-4">
+          <img
+            src={emptyPayoutsImg}
+            alt="No payouts scheduled yet"
+            className="w-48 sm:w-56 h-auto object-contain mx-auto select-none"
+          />
+          <div className="space-y-2 max-w-md mx-auto">
+            <h3 className="text-xl sm:text-2xl font-bold text-[#064335]">
+              No payouts scheduled yet
+            </h3>
+            <p className="text-xs sm:text-sm text-[#7E7F7D] leading-relaxed">
+              You don't have any upcoming payouts from your Ajo groups at the
+              moment.
+            </p>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="space-y-6 animate-tab-content pb-12 max-w-6xl">
